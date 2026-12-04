@@ -524,7 +524,15 @@ function gh() {
 # Linux Setup
 alias sshkey="echo cat ~/.ssh/id_ed25519.pub ; cat ~/.ssh/id_ed25519.pub"
 alias ssh_key="echo cat ~/.ssh/id_ed25519.pub ; cat ~/.ssh/id_ed25519.pub"
-alias open="echo xdg-open; xdg-open"
+if [[ $OSTYPE != darwin* ]]; then
+   for opener in thunar nautilus dolphin nemo caja pcmanfm-qt pcmanfm xdg-open; do
+      if command -v $opener >/dev/null 2>&1; then
+         alias open="echo $opener; $opener"
+         break
+      fi
+   done
+   unset opener
+fi
 alias gnome-terminal='gnome-terminal --full-screen'
 alias zshrc="echo nvim ~/.zshrc ; nvim ~/.zshrc "
 alias recat="echo ~/recatest/recatest_run.sh ; ~/recatest/recatest_run.sh"
